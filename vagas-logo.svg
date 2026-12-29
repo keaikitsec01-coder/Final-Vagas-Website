@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-label="VAGAS">
+<rect x="0" y="0" width="56" height="56" rx="16" fill="#0B2350"/>
+<rect x="15.75" y="9.6" width="24.5" height="36.8" rx="6" fill="none" stroke="#fff" stroke-width="3.5"/>
+<path d="M15.75 21.9h24.5" stroke="#fff" stroke-width="3.5"/>
+<path d="M21.9 27.7v9.4" stroke="#18C5EC" stroke-width="4.2" stroke-linecap="round"/>
+<text x="70" y="41" font-family="Bricolage Grotesque, Avenir Next, Segoe UI, sans-serif" font-weight="800" font-size="40" letter-spacing="-1.6" fill="#0B2350">VAGAS</text>
+</svg>

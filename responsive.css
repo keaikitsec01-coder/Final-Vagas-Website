@@ -1,0 +1,148 @@
+/* =====================================================================
+   VAGAS — RESPONSIVE LAYERS
+   style.css is written for phones first. These rules add layout as
+   the screen gets wider. Breakpoints: 600px, 960px, 1200px.
+   ===================================================================== */
+
+/* ---------- ≥ 600px: large phones / small tablets ---------- */
+@media (min-width: 600px) {
+  .container { padding-inline: 2rem; }
+
+  .hero__ctas { flex-direction: row; }
+  .hero__ctas .btn { width: auto; }
+  .fridge-note { left: -1rem; }
+
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials { grid-template-columns: repeat(3, 1fr); }
+
+  .campus {
+    grid-template-columns: 7rem 1fr auto;
+    grid-template-areas: "short name status";
+  }
+  .campus--logo {
+    grid-template-columns: 88px 5.5rem 1fr auto;
+    grid-template-areas: "logo short name status";
+  }
+  .campus--logo .campus__status { grid-column: auto; }
+  .campus__logo { width: 88px; height: 72px; }
+  .campus__logo img { max-width: 72px; max-height: 56px; }
+
+  .choices--2 { grid-template-columns: 1fr 1fr; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+  .wa-float__label { display: inline; }
+
+  .journey__item { grid-template-columns: 1fr 1fr; align-items: start; gap: 1.5rem 2rem; padding: 2rem; }
+  .journey__top { grid-column: 1 / -1; }
+
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- ≥ 960px: tablets landscape / laptops ---------- */
+@media (min-width: 960px) {
+  :root { --header-h: 76px; }
+
+  /* Desktop navigation */
+  .nav-toggle { display: none; }
+  .site-header__cta { display: none; }
+  .site-nav {
+    position: static;
+    inset: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .site-nav__list { display: flex; gap: 0.25rem; }
+  .site-nav__list a {
+    padding: 0.5rem 0.8rem;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.9688rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--body);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .site-nav__list a:hover { background: var(--mist); color: var(--navy); }
+  .site-nav__list a[aria-current="page"] { color: var(--navy); background: var(--frost); }
+  .site-nav__cta { width: auto; min-height: 46px; padding-inline: 1.3rem; }
+  .site-nav__wa { display: none; }
+
+  /* Hero: text left, illustration right */
+  .hero__inner {
+    grid-template-columns: minmax(0, 700px);
+    align-items: center;
+    gap: 3rem;
+    padding-block: 4.5rem;
+    min-height: min(720px, calc(100vh - var(--header-h)));
+  }
+  .hero__art { align-self: center; padding-bottom: 0; max-width: 540px; justify-self: end; width: 100%; }
+  .hero--photo-bg {
+    background:
+      linear-gradient(90deg, rgba(7, 23, 53, 0.9) 0%, rgba(7, 23, 53, 0.78) 45%, rgba(7, 23, 53, 0.45) 100%),
+      url("../assets/images/photos/hero-background.jpg") center 60% / cover no-repeat,
+      var(--navy-deep);
+  }
+  .hero__photo { aspect-ratio: 4 / 4.4; }
+  .fridge-note { left: -2.5rem; bottom: 2.5rem; }
+
+  .gallery { grid-template-columns: 1.25fr 1fr 1fr; gap: 1.25rem; }
+  .gallery__item--wide { grid-column: auto; }
+  .gallery__item img,
+  .gallery__item--wide img { aspect-ratio: auto; height: 440px; }
+
+  .section-head--split { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; max-width: none; }
+
+  .grid-2,
+  .split { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+  .split--reverse .split__art { order: 2; }
+
+  .why { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 4.5rem; align-items: start; }
+  .why .section-head { position: sticky; top: calc(var(--header-h) + 2rem); }
+
+  .steps--row { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .steps--row .step { grid-template-columns: 1fr; padding-bottom: 0; }
+  .steps--row .step::before { left: 60px; right: -2rem; top: 25px; bottom: auto; width: auto; height: 2px; }
+  .steps--row .step:last-child::before { display: none; }
+
+  .price-card { padding: 2.25rem 2rem; }
+
+  .rent-layout { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 3.5rem; align-items: start; }
+  .rent-aside { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+
+  .contact-layout { grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: start; }
+  .wa-card { padding: 2.5rem; }
+
+  .faq-layout { display: grid; grid-template-columns: 260px 1fr; gap: 4rem; align-items: start; }
+  .faq-nav { position: sticky; top: calc(var(--header-h) + 2rem); }
+
+  .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 3rem; }
+  .site-footer__base { grid-template-columns: 1fr auto; padding-bottom: 2rem; }
+
+  .floating-actions { right: 1.5rem; bottom: 1.5rem; }
+}
+
+/* ---------- ≥ 1200px: desktops ---------- */
+@media (min-width: 1200px) {
+  .journey__item { grid-template-columns: 1.1fr 1fr; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 374px) {
+  .brand-word { font-size: 1.3rem; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .site-header, .floating-actions, .site-footer, .btn { display: none !important; }
+  .hero, .page-head, .section--night { background: none; color: #000; }
+  .hero h1, .page-head h1 { color: #000; }
+}
