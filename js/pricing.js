@@ -62,6 +62,13 @@ window.VAGAS_PRICING = (function () {
     return pk.name + " – " + parts.join(" + ") + " = " + format(pk.total) + " total " + pk.perLabel;
   }
 
+  /** "maintenance, delivery and collection, cleaning and storage" */
+  function feeCoversText() {
+    const items = (p.serviceFeeCovers || []).map(function (s) { return s.toLowerCase(); });
+    if (items.length < 2) return items.join("");
+    return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+  }
+
   /* ---------- Rendering ---------- */
 
   function esc(s) {
@@ -81,6 +88,19 @@ window.VAGAS_PRICING = (function () {
         .join("") +
       '<div class="is-total"><dt>Total ' + pk.perLabel + "</dt><dd>" + format(pk.total) + "</dd></div></dl>";
 
+    const covers = (p.serviceFeeCovers || []).length
+      ? '<div class="price-card__covers"><p class="price-card__covers-title">The ' + format(pk.serviceFee) + " " +
+        p.serviceFeeLabel.toLowerCase() + " covers</p><ul>" +
+        p.serviceFeeCovers.map(function (t) { return '<li><span data-icon="check"></span>' + esc(t) + "</li>"; }).join("") +
+        "</ul></div>"
+      : "";
+
+    const photo = pk.image
+      ? '<figure class="price-card__photo"><img src="' + esc(pk.image) + '" alt="' + esc(pk.imageAlt || pk.name) +
+        '" width="800" height="800" loading="lazy"><figcaption>Example ' + esc(pk.shortName) +
+        " bar fridge, shown roughly to scale. Your model may differ.</figcaption></figure>"
+      : "";
+
     const idealFor =
       variant === "full"
         ? '<div class="price-card__fit"><h4>A good fit for</h4><ul class="check-list">' +
@@ -95,6 +115,7 @@ window.VAGAS_PRICING = (function () {
     return (
       '<article class="price-card' + (featured ? " price-card--featured" : "") +
       '" data-package-card="' + pk.id + '">' +
+      photo +
       '<div class="price-card__head">' +
       (pk.badge ? '<p class="price-card__badge">' + esc(pk.badge) + "</p>" : "") +
       '<h3 class="price-card__name">' + esc(pk.name) + "</h3>" +
@@ -102,6 +123,7 @@ window.VAGAS_PRICING = (function () {
       '<p class="price-card__price"><span class="price-card__amount">' + format(pk.rental) +
       '</span> <span class="price-card__per">' + pk.perLabel + " + " + format(pk.serviceFee) + " " + p.serviceFeeLabel.toLowerCase() + "</span></p>" +
       breakdown +
+      covers +
       '<p class="price-card__desc">' + esc(pk.description) + "</p>" +
       idealFor +
       '<a class="btn ' + (featured ? "btn-primary" : "btn-dark") + ' btn-block" href="rent.html?package=' +
@@ -142,6 +164,7 @@ window.VAGAS_PRICING = (function () {
       ["Capacity", function (pk) { return pk.litres + " litres"; }],
       ["Rental", function (pk) { return format(pk.rental); }],
       [p.serviceFeeLabel, function (pk) { return format(pk.serviceFee); }],
+      ["The service fee covers", function () { var t = feeCoversText(); return t.charAt(0).toUpperCase() + t.slice(1); }],
       ["Total " + base.perLabel, function (pk) { return format(pk.total); }],
       ["Compared with the " + base.shortName, function (pk) {
         if (pk.id === base.id) return "—";
@@ -154,7 +177,9 @@ window.VAGAS_PRICING = (function () {
       '<table class="compare-table"><caption class="sr-only">Bar fridge sizes compared</caption>' +
       '<thead><tr><th scope="col"><span class="sr-only">Feature</span></th>' +
       pks.map(function (pk) {
-        return '<th scope="col"' + (pk.featured ? ' class="is-featured"' : "") + ">" + esc(pk.name) + "</th>";
+        return '<th scope="col"' + (pk.featured ? ' class="is-featured"' : "") + ">" +
+          (pk.image ? '<img class="compare-table__img" src="' + esc(pk.image) + '" alt="" width="800" height="800" loading="lazy">' : "") +
+          esc(pk.name) + "</th>";
       }).join("") +
       "</tr></thead><tbody>" +
       rows.map(function (r) {
@@ -177,7 +202,8 @@ window.VAGAS_PRICING = (function () {
       from: format(fromPrice()),
       currency: p.currencyCode,
       "currency-name": p.currencyName,
-      "fee-label": p.serviceFeeLabel.toLowerCase()
+      "fee-label": p.serviceFeeLabel.toLowerCase(),
+      "fee-covers": feeCoversText()
     };
     // Difference between the smallest and largest size, e.g. "P100" and "40 L"
     const pks = allPackages();
@@ -210,6 +236,7 @@ window.VAGAS_PRICING = (function () {
     allPackages: allPackages,
     fromPrice: fromPrice,
     summaryText: summaryText,
+    feeCoversText: feeCoversText,
     hydrate: hydrate
   };
 })();

@@ -152,11 +152,12 @@
     els.packageGroup.innerHTML = P.allPackages()
       .map(function (pk) {
         const detail =
-          pk.litres + " litres, plus " + P.format(pk.serviceFee) + " service fee. Total per semester: " + P.format(pk.total);
+          pk.litres + " litres, plus " + P.format(pk.serviceFee) + " service fee (" + P.feeCoversText() + "). Total per semester: " + P.format(pk.total);
         return (
           '<label class="choice choice--package" for="pkg-' + pk.id + '">' +
           '<input type="radio" name="package" id="pkg-' + pk.id + '" value="' + pk.id + '">' +
           '<span class="choice__box">' +
+          (pk.image ? '<img class="choice__img" src="' + pk.image + '" alt="" width="800" height="800">' : "") +
           '<span class="choice__title">' + pk.name + "</span>" +
           '<span class="choice__price">' + P.format(pk.rental) + " <small>" + pk.perLabel + "</small></span>" +
           '<span class="choice__detail">' + detail + "</span>" +

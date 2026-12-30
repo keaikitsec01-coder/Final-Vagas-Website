@@ -67,7 +67,10 @@ window.VAGAS_CONFIG = {
     currencyCode: "BWP",       // Botswana Pula (used for search engines)
     currencyName: "Botswana Pula",
     period: "semester",        // every rental is per semester
-    serviceFeeLabel: "Service fee"
+    serviceFeeLabel: "Service fee",
+    // What the service fee pays for. Shown on the price cards, the
+    // comparison table, the rental form and the FAQ.
+    serviceFeeCovers: ["Maintenance", "Delivery and collection", "Cleaning", "Storage"]
   },
 
   // Listed smallest to largest. To add a size, copy one block.
@@ -88,6 +91,10 @@ window.VAGAS_CONFIG = {
         "Smaller rooms and tighter budgets",
         "Students who mostly eat out or at the dining hall"
       ],
+      // Photo shown on the price card and the rental form. Both fridge photos
+      // are drawn roughly to scale, so the 50 L looks smaller than the 90 L.
+      image: "assets/images/fridges/fridge-50l.jpg",
+      imageAlt: "A small, cube-shaped 50 L bar fridge with its door open",
       badge: "Lowest price",
       featured: false
     },
@@ -106,6 +113,8 @@ window.VAGAS_CONFIG = {
         "Meal prep and leftovers for the week",
         "Anyone who wants more space for the semester"
       ],
+      image: "assets/images/fridges/fridge-90l.jpg",
+      imageAlt: "A taller 90 L bar fridge with its door open, showing a freezer compartment, two shelves and a crisper drawer",
       badge: "More space",
       featured: true
     }
